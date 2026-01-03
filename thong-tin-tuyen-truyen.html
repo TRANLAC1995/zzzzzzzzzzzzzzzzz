@@ -1,0 +1,90 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trung đoàn 584 - Bộ CHQS Đắk Lắk</title>
+<style>
+* {margin:0; padding:0; box-sizing:border-box;}
+body {font-family: Arial, sans-serif; padding:20px; background:#f0f8ff; color:#222;}
+header {background:#1e3c72; padding:20px; text-align:center; border-radius:0 0 15px 15px; color:#fff;}
+header h1 {font-size:1.8rem;}
+section {max-width:950px; margin:20px auto;}
+.button-grid {display:grid; grid-template-columns: 1fr; gap:10px; margin-bottom:15px;}
+.btn-section {border:none; border-radius:10px; padding:15px; font-size:1rem; cursor:pointer; transition:0.3s; text-align:left;}
+.btn-section:hover {transform:translateY(-2px);}
+#section-content{padding:15px; border-radius:12px; min-height:150px; box-shadow:0 3px 8px rgba(0,0,0,0.2); background:#fff;}
+.section1 {background:#bbdefb;}
+.section2 {background:#c8e6c9;}
+.section3 {background:#ffe0b2;}
+.section4 {background:#ffccbc;}
+h2 {color:#0d47a1; margin-bottom:10px;}
+ul {margin-left:20px; margin-bottom:10px; line-height:1.6;}
+button.back {background:#0d47a1; color:#fff; padding:8px 12px; border-radius:8px; margin-bottom:15px;}
+button.back:hover {background:#082e6d;}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Trung đoàn 584 - Bộ Chỉ huy Quân sự tỉnh Đắk Lắk</h1>
+</header>
+
+<section>
+<a href="noidung-hoc.html"><button class="back">⏪ Quay lại</button></a>
+
+<div class="button-grid">
+  <button class="btn-section section1" onclick="showSection(1)">1. Giới thiệu chung</button>
+  <button class="btn-section section2" onclick="showSection(2)">2. Truyền thống và thành tích</button>
+  <button class="btn-section section3" onclick="showSection(3)">3. Nhiệm vụ, chức năng và lãnh đạo</button>
+  <button class="btn-section section4" onclick="showSection(4)">4. Kỷ luật, đoàn kết và tinh thần chiến sĩ</button>
+</div>
+
+<div id="section-content">
+<p>Chọn một mục để xem nội dung...</p>
+</div>
+
+<script>
+const sections = {
+1: `<h2>1. Giới thiệu chung</h2>
+<p>Trung đoàn 584 trực thuộc Bộ Chỉ huy Quân sự tỉnh Đắk Lắk, là đơn vị bộ binh chủ lực của lực lượng vũ trang địa phương, có nhiệm vụ huấn luyện, sẵn sàng chiến đấu và bảo vệ vững chắc địa bàn chiến lược khu vực Tây Nguyên.</p>
+<p>Trung đoàn đóng quân trên địa bàn tỉnh Đắk Lắk, thường xuyên phối hợp với các lực lượng đứng chân trên địa bàn để giữ vững quốc phòng – an ninh, góp phần ổn định chính trị và phát triển kinh tế – xã hội.</p>`,
+
+2: `<h2>2. Truyền thống và thành tích</h2>
+<ul>
+<li>Trung đoàn 584 có truyền thống đoàn kết, kỷ luật nghiêm, huấn luyện giỏi và sẵn sàng chiến đấu cao.</li>
+<li>Đơn vị nhiều năm liền đạt danh hiệu đơn vị vững mạnh toàn diện, được Bộ Quốc phòng và UBND tỉnh Đắk Lắk khen thưởng.</li>
+<li>Tham gia hiệu quả công tác dân vận, giúp nhân dân khắc phục hậu quả thiên tai, xây dựng nông thôn mới.</li>
+<li>Luôn trung thành tuyệt đối với Đảng, Tổ quốc và Nhân dân; phát huy phẩm chất “Bộ đội Cụ Hồ” trong thời kỳ mới.</li>
+</ul>`,
+
+3: `<h2>3. Nhiệm vụ, chức năng và lãnh đạo</h2>
+<ul>
+<li><strong>Nhiệm vụ chính:</strong> Huấn luyện, sẵn sàng chiến đấu; bảo vệ vững chắc địa bàn tỉnh Đắk Lắk và khu vực Tây Nguyên.</li>
+<li><strong>Phòng chống thiên tai:</strong> Tham gia cứu hộ, cứu nạn, giúp dân khi xảy ra lũ lụt, hạn hán, cháy rừng.</li>
+<li><strong>Chức năng:</strong> Là lực lượng cơ động của Bộ CHQS tỉnh, sẵn sàng thực hiện nhiệm vụ đột xuất khi có lệnh.</li>
+<li><strong>Lãnh đạo đơn vị:</strong>
+<ul>
+<li>Chỉ huy Trung đoàn: (đang cập nhật)</li>
+<li>Phó Chỉ huy: (đang cập nhật)</li>
+<li>Chính ủy: (đang cập nhật)</li>
+</ul>
+</li>
+</ul>`,
+
+4: `<h2>4. Kỷ luật, đoàn kết và tinh thần chiến sĩ</h2>
+<ul>
+<li>Thực hiện nghiêm điều lệnh, điều lệ Quân đội nhân dân Việt Nam.</li>
+<li>Xây dựng mối đoàn kết nội bộ vững chắc, gắn bó máu thịt với nhân dân địa phương.</li>
+<li>Rèn luyện bản lĩnh chính trị, ý chí quyết tâm và tinh thần trách nhiệm cao trong mọi nhiệm vụ.</li>
+<li>Duy trì nền nếp huấn luyện, trực sẵn sàng chiến đấu, xây dựng môi trường văn hóa quân sự lành mạnh.</li>
+</ul>`
+};
+
+function showSection(num){
+  document.getElementById('section-content').innerHTML = sections[num];
+}
+</script>
+
+</body>
+</html>

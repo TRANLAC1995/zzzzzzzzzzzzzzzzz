@@ -1,0 +1,184 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Học tiếng Ê Đê</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family: Arial, sans-serif; background:#f0f8ff; padding:20px;}
+header{
+  background:rgba(255,255,255,0.85);
+  padding:20px;
+  text-align:center;
+  border-radius:0 0 20px 20px;
+  backdrop-filter: blur(5px);
+  box-shadow:0 4px 10px rgba(0,0,0,0.3);
+  position:fixed; top:0; left:0; width:100%; z-index:1000;
+}
+header h1{color:#007BFF; font-size:1.7rem; margin-bottom:10px;}
+header button{
+  margin:3px;padding:8px 12px;border:none;border-radius:8px;
+  cursor:pointer;background:#1e3c72;color:#fff;
+}
+#adminPanel button{margin-left:5px;}
+section{max-width:900px; margin:180px auto 40px;}
+.lesson-card{
+  background:rgba(255,255,255,0.75);
+  border-radius:15px;
+  padding:20px;
+  margin-bottom:15px;
+  cursor:pointer;
+  transition:0.3s;
+  box-shadow:0 4px 10px rgba(0,0,0,0.2);
+  position:relative;
+}
+.lesson-card:hover{transform:translateY(-4px);}
+.lesson-header{display:flex; align-items:center; gap:15px;}
+.lesson-icon{font-size:2.2rem;}
+.lesson-title{font-weight:bold; font-size:1.1rem;}
+.lesson-content{
+  margin-top:12px;
+  display:none;
+  padding-left:45px;
+  line-height:1.7;
+}
+.lesson-video-btn{
+  margin-top:10px;
+  padding:5px 10px;
+  background:#ff9800;
+  color:#fff;
+  border:none;
+  border-radius:5px;
+  cursor:pointer;
+}
+.lesson-video-btn:hover{background:#e68900;}
+.editable[contenteditable="true"]{
+  outline:2px dashed red;
+  background:#fff8c6;
+  padding:5px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1 id="page-title" class="editable" data-key="page-title">Học tiếng Ê Đê</h1>
+  <button onclick="adminLogin()">🔐 Quản trị</button>
+  <span id="adminPanel" style="display:none">
+    <button onclick="toggleEdit()">✏️ Chỉnh sửa</button>
+    <button onclick="saveContent()">💾 Lưu</button>
+  </span>
+  <button onclick="window.location.href='noidung-hoc.html'">⏪ Quay lại</button>
+</header>
+
+<section id="lesson-section"></section>
+
+<script>
+// ====== Cấu hình ======
+const ADMIN_PASSWORD = "303";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxtvPCtV-4wsNH03DhYAfqfSDY22gvyfd0NI51TUba_BsOS-jRPtiH2Ypkdf9OjE5et/exec";
+
+let isAdmin = false;
+
+// ====== Dữ liệu 10 bài học ban đầu ======
+const lessons = [
+  [1,"🗣️","Bài 1: Chào hỏi cơ bản",`Kâo adê – Xin chào<br>Hăp kâo? – Khỏe không?<br>Mơ̆ng kâo – Cảm ơn<br>Kâo h’lang – Xin lỗi<br>Hlao adê – Tạm biệt`,"https://www.youtube.com/watch?v=Xr9Uq41PTC8"],
+  [2,"👥","Bài 2: Xưng hô",`Ama – Cha / bác trai<br>Amí – Mẹ / bác gái<br>Anh – Kâo anah<br>Em – Kâo mđeh<br>Già làng – Ama plây`,"https://www.youtube.com/watch?v=VIDEO2"],
+  [3,"🏠","Bài 3: Gia đình",`Gia đình – Kđiê<br>Ông bà – Ama amí kđiê<br>Con cái – Anah mđeh<br>Nhà dài – Kđiê êban`,"https://www.youtube.com/watch?v=VIDEO3"],
+  [4,"🌾","Bài 4: Lao động",`Làm rẫy – Mđăm rẫy<br>Trồng lúa – Mđăm mja<br>Đi làm – Kâo mđăm<br>Nghỉ ngơi – Mđrao`,"https://www.youtube.com/watch?v=VIDEO4"],
+  [5,"🕒","Bài 5: Thời gian",`Hôm nay – Hơm nay<br>Ngày mai – Hơm mai<br>Sáng – Mdrăm<br>Chiều – Mđiê<br>Tối – Mdrê`,"https://www.youtube.com/watch?v=VIDEO5"],
+  [6,"📍","Bài 6: Chỉ đường",`Trái – Klei<br>Phải – Drăh<br>Trước – Hma<br>Sau – Hđeh<br>Gần – Dơng`,"https://www.youtube.com/watch?v=VIDEO6"],
+  [7,"🚶","Bài 7: Hành động",`Đi – Kâo nao<br>Đứng – Kâo jư<br>Ngồi – Kâo nư<br>Ăn – Kâo mnam<br>Uống – Kâo mdrăm`,"https://www.youtube.com/watch?v=VIDEO7"],
+  [8,"🎉","Bài 8: Lễ hội – phong tục",`Lễ hội – Lễ plây<br>Cồng chiêng – Ching<br>Cúng bến nước – Cúng dak`,"https://www.youtube.com/watch?v=VIDEO8"],
+  [9,"🤝","Bài 9: Dân vận",`Giúp đỡ – Kâo glơi<br>Đoàn kết – Kâo sang<br>Nghe dân nói – Kâo thlă`,"https://www.youtube.com/watch?v=VIDEO9"],
+  [10,"📘","Bài 10: Từ vựng tổng hợp",`Ôn tập từ vựng chào hỏi, gia đình, lao động, thời gian, giao tiếp`,"https://www.youtube.com/watch?v=VIDEO10"]
+];
+
+// ====== Tạo bài học ======
+function renderLessons(data){
+  const section = document.getElementById('lesson-section');
+  section.innerHTML = "";
+  data.forEach(l=>{
+    const [id, icon, title, content, video] = l;
+    const card = document.createElement('div');
+    card.className='lesson-card';
+    card.innerHTML=`
+      <div class="lesson-header">
+        <div class="lesson-icon">${icon}</div>
+        <div class="lesson-title editable" data-key="title${id}">${title}</div>
+      </div>
+      <div class="lesson-content editable" id="b${id}" data-key="content${id}">${content}</div>
+      <button class="lesson-video-btn" onclick="openVideo(${id},'${video}')">🎬 Video bài học</button>
+    `;
+    section.appendChild(card);
+  });
+
+  document.addEventListener('click', function(e){
+    if(e.target.closest('.lesson-card') && !e.target.classList.contains('lesson-video-btn')){
+      const content = e.target.closest('.lesson-card').querySelector('.lesson-content');
+      content.style.display = content.style.display==='block'?'none':'block';
+    }
+  });
+}
+
+// ====== Quản trị ======
+function adminLogin(){
+  const pass = prompt("Nhập mật khẩu quản trị:");
+  if(pass===ADMIN_PASSWORD){
+    isAdmin = true;
+    document.getElementById('adminPanel').style.display='inline';
+    alert("✅ Đã bật chế độ quản trị");
+  }else{
+    alert("❌ Sai mật khẩu");
+  }
+}
+
+function toggleEdit(){
+  if(!isAdmin) return;
+  document.querySelectorAll(".editable").forEach(el=>{
+    el.contentEditable = el.contentEditable!=='true';
+  });
+}
+
+function saveContent(){
+  if(!isAdmin) return;
+  const payload = {};
+  document.querySelectorAll(".editable").forEach(el=>{
+    payload[el.dataset.key] = el.innerHTML;
+  });
+
+  fetch(SCRIPT_URL, {
+    method:'POST',
+    body: JSON.stringify(payload),
+    headers:{'Content-Type':'application/json'}
+  }).then(r=>{
+    if(r.ok) alert("💾 Nội dung đã lưu lên Google Sheet!");
+    else alert("❌ Lưu thất bại");
+  });
+}
+
+function openVideo(id, url){
+  if(isAdmin){
+    const newUrl = prompt("Dán link YouTube cho bài "+id+":", url);
+    if(newUrl){
+      url = newUrl;
+      // gửi cập nhật video lên Google Sheet
+      const payload = {};
+      payload["video"+id] = url;
+      fetch(SCRIPT_URL,{
+        method:'POST',
+        body: JSON.stringify(payload),
+        headers:{'Content-Type':'application/json'}
+      });
+    }
+  }
+  if(url) window.open(url,"_blank");
+}
+
+// ====== Load trang ======
+window.onload = ()=> renderLessons(lessons);
+
+</script>
+</body>
+</html>
